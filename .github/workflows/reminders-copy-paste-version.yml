@@ -1,0 +1,20 @@
+name: Daily reminders
+on:
+  schedule:
+    - cron: '0 12 * * *'   # 12:00 UTC = 5:00 PM in Pakistan. Change if you want another time.
+  workflow_dispatch:       # lets you press "Run workflow" to test
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node send.mjs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          VAULT_PASSWORD: ${{ secrets.VAULT_PASSWORD }}
+          TZ_NAME: Asia/Karachi
